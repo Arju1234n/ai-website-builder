@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Website Builder</title>
+    <link rel="stylesheet" href="ui-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">AI Builder</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">💬</span>
+                    <span>Chat</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📁</span>
+                    <span>Projects</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📜</span>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="quick-templates">
+                <h3>Quick Templates</h3>
+                <button class="template-btn" data-prompt="Create a modern calculator">🧮 Calculator</button>
+                <button class="template-btn" data-prompt="Create a todo list app">✅ Todo App</button>
+                <button class="template-btn" data-prompt="Create a portfolio website">👤 Portfolio</button>
+                <button class="template-btn" data-prompt="Create a landing page">🏠 Landing Page</button>
+                <button class="template-btn" data-prompt="Create a weather app">🌤️ Weather App</button>
+                <button class="template-btn" data-prompt="Create a blog template">📝 Blog</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>Ready</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1>Website Builder</h1>
+                    <p>Describe what you want to build</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="clearChat" title="Clear Chat">
+                        🗑️
+                    </button>
+                    <button class="btn-icon" id="toggleTheme" title="Toggle Theme">
+                        🌙
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Container -->
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <div class="welcome-icon">👋</div>
+                    <h2>Welcome to AI Website Builder!</h2>
+                    <p>I can help you create beautiful websites using just your descriptions. Try asking me to:</p>
+                    <ul>
+                        <li>Create a modern calculator with dark theme</li>
+                        <li>Build a responsive portfolio with animations</li>
+                        <li>Make a todo app with local storage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Terminal Output -->
+            <div class="terminal-section" id="terminalSection">
+                <div class="terminal-header">
+                    <span class="terminal-title">📟 Terminal Output</span>
+                    <button class="terminal-toggle" id="toggleTerminal">−</button>
+                </div>
+                <div class="terminal-content" id="terminalContent">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span class="terminal-text">Ready to execute commands...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Describe the website you want to build... (Press Enter to send, Shift+Enter for new line)"
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <span>Send</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="hint">💡 Tip: Be specific about colors, features, and layout for better results</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Preview Panel -->
+        <aside class="preview-panel" id="previewPanel">
+            <div class="preview-header">
+                <span>📱 Live Preview</span>
+                <div class="preview-actions">
+                    <button class="preview-btn" id="refreshPreview" title="Refresh">🔄</button>
+                    <button class="preview-btn" id="openExternal" title="Open in Browser">🔗</button>
+                    <button class="preview-btn" id="closePreview" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="preview-content">
+                <iframe id="previewFrame" src="about:blank"></iframe>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+            <p>Building your website...</p>
+        </div>
+    </div>
+
+    <script src="ui-script.js"></script>
+</body>
+</html>
